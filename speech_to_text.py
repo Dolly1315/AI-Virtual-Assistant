@@ -14,10 +14,10 @@ def speech_to_text():
         voice_data = r.recognize_google(audio, language="en-IN")  # use Indian English model
         return voice_data
     except sr.UnknownValueError:
-        print("❌ Could not understand the audio")
+        print("Could not understand the audio")
         return None
     except sr.RequestError:
-        print("⚠️ Could not connect to Google Speech API, check your internet")
+        print("Could not connect to Google Speech API, check your internet")
         return None
 
 
@@ -25,6 +25,7 @@ def speech_to_text():
 if __name__ == "__main__":
     result = speech_to_text()
     if result:
-        print("✅ You said:", result)
+        print("You said:", result)
     else:
-        print("⚠️ No speech detected. Try again.")
+        print("No speech detected. Try again.")
+
